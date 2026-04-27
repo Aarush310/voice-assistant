@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>voice — a streaming pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-state="idle" data-tier="1">
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="mark">
+      <span class="mark-serif">voice<span class="mark-dot">.</span></span>
+      <span class="mark-tag">streaming pipeline / four tiers</span>
+    </div>
+    <div class="tierbar" id="tierbar">
+      <span class="tier-dot"></span>
+      <span class="tier-label" id="tier-label">full duplex</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="orb-wrap">
+      <div class="orb">
+        <div class="ring ring-3"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-1"></div>
+        <div class="core"></div>
+      </div>
+      <div class="state-label" id="state-label">tap to speak</div>
+    </div>
+
+    <section class="transcript" id="transcript">
+      <div class="line line-user" id="user-line">
+        <span class="who">you</span>
+        <span class="said" id="user-said"></span>
+      </div>
+      <div class="line line-assistant" id="assistant-line">
+        <span class="who">assistant</span>
+        <span class="said" id="assistant-said"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controlbar">
+    <div class="controls">
+      <button class="btn btn-ptt" id="btn-ptt" type="button" aria-label="hold to speak">
+        <span class="btn-glyph"></span>
+        <span class="btn-text">hold to speak</span>
+      </button>
+      <label class="toggle">
+        <input type="checkbox" id="handsfree" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-text">hands-free</span>
+      </label>
+      <form class="text-fallback" id="text-fallback" hidden>
+        <input type="text" id="text-input" placeholder="type and press enter" autocomplete="off" />
+      </form>
+    </div>
+
+    <div class="metrics" aria-live="polite">
+      <div class="metric">
+        <span class="metric-num" id="m-ttfa">—</span>
+        <span class="metric-label">ttfa ms</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num" id="m-stt">—</span>
+        <span class="metric-label">stt ms</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num" id="m-llm">—</span>
+        <span class="metric-label">llm ttft</span>
+      </div>
+      <div class="metric metric-budget">
+        <span class="metric-num">600</span>
+        <span class="metric-label">budget ms</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="signature">
+    <span class="sig-line"></span>
+    <span class="sig-text">made by <em>aarush</em></span>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
